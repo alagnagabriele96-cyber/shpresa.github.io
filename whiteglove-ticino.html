@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Glove Ticino — Concierge Personale per Residenti Senior</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory:       #F8F4EE;
+      --ivory-2:     #F0EAE0;
+      --navy:        #1A1C2E;
+      --navy-2:      #13141F;
+      --gold:        #BF8F45;
+      --gold-light:  #DEBA7A;
+      --gold-pale:   #F0E0C0;
+      --text:        #2A2520;
+      --text-mid:    #6A6360;
+      --white:       #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVIGATION ─────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.4rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(248,244,238,0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 var(--gold-pale);
+    }
+    .nav-logo {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); margin: 0 0.3em; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ───────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 9rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(191,143,69,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 20% 80%, rgba(26,28,46,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      font-size: 0.63rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.2s forwards;
+    }
+    .hero-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.35s forwards;
+    }
+    .hero-rule {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 2.2rem;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.6s forwards;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 300;
+      line-height: 1.95;
+      color: var(--text-mid);
+      max-width: 560px;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.75s forwards;
+    }
+    .hero-family {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text-mid);
+      max-width: 460px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.95s forwards;
+    }
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.5s forwards;
+    }
+    .scroll-cue span {
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+    }
+    .scroll-cue-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    /* ── QUOTE BAND ─────────────────────────────── */
+    .quote-band {
+      background: var(--navy);
+      padding: 3.5rem 4rem;
+      text-align: center;
+    }
+    .quote-band p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold-pale);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ── SHARED ─────────────────────────────────── */
+    section { padding: 7rem 2rem; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-rule {
+      width: 38px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── SERVICES ───────────────────────────────── */
+    #servizi { background: var(--ivory); }
+    .services-intro {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.95;
+      color: var(--text-mid);
+      max-width: 540px;
+      margin-bottom: 4.5rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .service-item {
+      padding: 3rem 3.5rem 3rem 0;
+      border-bottom: 1px solid var(--gold-pale);
+      border-right: 1px solid var(--gold-pale);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .service-item:nth-child(even) {
+      padding-left: 3.5rem;
+      padding-right: 0;
+      border-right: none;
+    }
+    .service-item:nth-child(5),
+    .service-item:nth-child(6) { border-bottom: none; }
+    .service-item.visible { opacity: 1; transform: translateY(0); }
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--gold-pale);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+    }
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .service-text {
+      font-size: 0.84rem;
+      font-weight: 300;
+      line-height: 1.95;
+      color: var(--text-mid);
+    }
+    .pricing-box {
+      margin-top: 4.5rem;
+      padding: 2rem 2.5rem;
+      border-left: 2px solid var(--gold);
+      background: var(--ivory-2);
+    }
+    .pricing-box p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--text-mid);
+    }
+    .pricing-box strong { font-weight: 500; color: var(--text); }
+
+    /* ── ABOUT ELENA ────────────────────────────── */
+    #elena { background: var(--ivory-2); }
+    .elena-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 7rem;
+      align-items: start;
+    }
+    .elena-left .section-title {
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+    }
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .lang-tag {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.42rem 0.9rem;
+      border: 1px solid var(--gold-pale);
+      color: var(--text-mid);
+    }
+    .elena-right p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.98;
+      color: var(--text-mid);
+      margin-bottom: 1.6rem;
+    }
+    .elena-right p:last-child { margin-bottom: 0; }
+
+    /* ── CONTACT ────────────────────────────────── */
+    #contatti { background: var(--navy); padding: 7rem 2rem; }
+    #contatti .section-label { color: var(--gold); }
+    #contatti .section-title { color: var(--white); }
+    #contatti .section-rule  { background: var(--gold); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 2.2rem; }
+    .contact-item-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .contact-item-value {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--gold-pale);
+    }
+    .contact-note {
+      margin-top: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.75;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1.4rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+    .form-group label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.25s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+    .form-group textarea { height: 130px; resize: none; }
+    .btn-send {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      padding: 0.95rem 2.8rem;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-send:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      background: var(--navy-2);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p {
+      font-size: 0.63rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.22);
+    }
+
+    /* ── ANIMATIONS ─────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 1;   transform: scaleY(1);   }
+      50%      { opacity: 0.3; transform: scaleY(0.5); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1.1rem 1.8rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 1.5rem; }
+      .quote-band { padding: 2.5rem 1.8rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-item { border-right: none; padding-right: 0; }
+      .service-item:nth-child(even) { padding-left: 0; }
+      .service-item:nth-child(5) { border-bottom: 1px solid var(--gold-pale); }
+      .elena-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.8rem; text-align: center; padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">White Glove <span>·</span> Ticino</a>
+  <ul class="nav-links">
+    <li><a href="#servizi">Servizi</a></li>
+    <li><a href="#shpresa">Chi sono</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-tag">Concierge Personale &nbsp;·&nbsp; Ticino</p>
+  <h1 class="hero-brand">White Glove Ticino</h1>
+  <div class="hero-rule"></div>
+  <p class="hero-subtitle">Un servizio di prossimità esclusivo, fondato su un principio semplice: sempre la stessa persona, senza agenzie, senza rotazioni e senza deleghe. Un punto di riferimento stabile per chi tiene alla propria autonomia, al proprio stile di vita e alla propria privacy.</p>
+  <p class="hero-family">Per i figli che vivono lontano: un interlocutore affidabile e discreto, che tiene informati senza essere invadente.</p>
+  <div class="scroll-cue">
+    <div class="scroll-cue-line"></div>
+    <span>Scopri</span>
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<div class="quote-band">
+  <p>Un servizio pensato per chi non ha bisogno di assistenza medica, ma di qualcuno di cui fidarsi davvero — nella vita di ogni giorno.</p>
+</div>
+
+<!-- SERVICES -->
+<section id="servizi">
+  <div class="container">
+    <p class="section-label reveal">I nostri servizi</p>
+    <h2 class="section-title reveal">Sei ambiti, un solo punto di riferimento.</h2>
+    <div class="section-rule reveal"></div>
+    <p class="services-intro reveal">Il servizio si articola su sei ambiti, attivabili singolarmente o in combinazione. Chi preferisce flessibilità sceglie i servizi ad hoc; chi cerca continuità e un costo prevedibile opta per un abbonamento mensile. Da lì si costruisce insieme.</p>
+
+    <div class="services-grid" id="services-grid">
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <h3 class="service-title">Logistica e Appuntamenti</h3>
+        <p class="service-text">Accompagnamento porta a porta per visite mediche private, incontri con il fiduciario o impegni personali. La vettura è discreta, la presenza attiva durante l'attesa. Se preferite, Shpresa guida la vostra auto — senza loghi assistenziali, senza fretta.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <h3 class="service-title">Spesa e Dispensa</h3>
+        <p class="service-text">Approvvigionamento dalle boutique gastronomiche del centro, dai mercati locali o dai vostri fornitori abituali, gestito con la cura che i vostri standard richiedono. La spesa può essere un'uscita accompagnata e piacevole, oppure una delega totale che include la gestione della cantina.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <h3 class="service-title">Accompagnamento Culturale</h3>
+        <p class="service-text">Una serata al LAC, una mostra in Via Nassa, un pranzo in uno dei grotti del Ceresio. Shpresa è un'interlocutrice preparata, capace di conversare su arte, attualità e musica con la stessa naturalezza con cui gestisce un'agenda. Il servizio non ha l'aspetto di un'assistenza — perché non lo è.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <h3 class="service-title">Tecnologia e Sicurezza Digitale</h3>
+        <p class="service-text">Supporto individuale sull'ecosistema Apple, sull'e-banking, sulle applicazioni dei trasporti federali e sulla domotica di casa, senza giudizi e senza fretta. Con un'attenzione specifica alla protezione da phishing e truffe finanziarie, un rischio concreto per chi gestisce patrimoni significativi.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">05</div>
+        <h3 class="service-title">Segretariato Domestico</h3>
+        <p class="service-text">Gestione della posta, scadenziario dei pagamenti, catalogazione delle fatture, preparazione dei documenti per il commercialista o per la cassa malati. Un supporto pratico al tavolo di casa, per chi non vuole sentirsi in balia della burocrazia quotidiana.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">06</div>
+        <h3 class="service-title">Compagnia e Stimolazione Intellettuale</h3>
+        <p class="service-text">Lettura della NZZ o del Corriere del Ticino, scacchi, discussione di saggi, ascolto musicale. Un interlocutore con cui valga la pena trascorrere del tempo. Per i familiari lontani, su richiesta, un resoconto periodico discreto sull'andamento.</p>
+      </div>
+    </div>
+
+    <div class="pricing-box reveal">
+      <p><strong>Come funziona.</strong> I servizi sono disponibili su richiesta puntuale oppure con abbonamento mensile, per chi cerca un costo prevedibile e una presenza continuativa. Le tariffe si concordano nella prima conversazione, in base alle esigenze specifiche.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SHPRESA -->
+<section id="shpresa">
+  <div class="container">
+    <div class="elena-grid">
+      <div class="elena-left">
+        <p class="section-label reveal">Chi sono</p>
+        <h2 class="section-title reveal">Shpresa Elezi.</h2>
+        <div class="section-rule reveal"></div>
+        <div class="lang-row reveal">
+          <span class="lang-tag">Italiano</span>
+          <span class="lang-tag">Français</span>
+          <span class="lang-tag">Deutsch</span>
+          <span class="lang-tag">English</span>
+        </div>
+        <img src="shpresa-elezi.png" alt="Shpresa Elezi" class="elena-photo reveal" style="max-width: 280px; width: 100%; border-radius: 8px; margin-top: 2.5rem; display: block;">
+      </div>
+      <div class="elena-right">
+        <p class="reveal">Ho vissuto a lungo nella Svizzera francese, ho completato un master all'Accademia del Teatro alla Scala di Milano e lavoro da anni nel servizio comunicazione di un ospedale a Lugano. Parlo italiano, francese, tedesco e inglese.</p>
+        <p class="reveal">Non ho avviato questo servizio per riempire un vuoto di mercato — anche se il vuoto esiste, ed è grande nel Luganese. L'ho avviato perché conosco il valore di una relazione di fiducia costruita con pazienza, e so quanto sia rara. Nel mio lavoro in ospedale gestisco ogni giorno conversazioni delicate, dove la discrezione e la precisione non sono un optional.</p>
+        <p class="reveal">Il mio percorso alla Scala mi ha dato qualcosa di diverso: la capacità di stare in una conversazione di spessore, di capire i riferimenti culturali di chi ha vissuto molto, di essere una presenza piacevole oltre che utile.</p>
+        <p class="reveal">Lavoro con un numero limitato di famiglie — al massimo dodici — perché la qualità del servizio dipende interamente dalla qualità della relazione. Non c'è un centralino, non c'è un'agenzia che gestisce i turni: ci sono io, con il mio numero di cellulare e la mia agenda.</p>
+        <p class="reveal">Per i figli che vivono a Zurigo, a Ginevra o all'estero: so che la distanza pesa. Su richiesta, invio un resoconto mensile discreto sull'andamento — non un referto, ma la lettera di una persona di cui potete fidarvi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contatti">
+  <div class="container">
+    <p class="section-label reveal">Contatti</p>
+    <h2 class="section-title reveal">Una prima conversazione, senza impegno.</h2>
+    <div class="section-rule reveal"></div>
+    <div class="contact-grid">
+      <div class="contact-details reveal">
+        <div>
+          <p class="contact-item-label">Email</p>
+          <p class="contact-item-value">shpresa@whiteglove-ticino.ch</p>
+        </div>
+        <div>
+          <p class="contact-item-label">Cellulare</p>
+          <p class="contact-item-value">+41 78 888 39 27</p>
+        </div>
+        <div>
+          <p class="contact-item-label">Zona di servizio</p>
+          <p class="contact-item-value">Ticino</p>
+        </div>
+        <p class="contact-note">Rispondo di persona, senza assistenti e senza risposte automatiche.</p>
+      </div>
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Il vostro nome">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="La vostra email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Telefono (opzionale)</label>
+          <input type="tel" id="telefono" placeholder="+41 …">
+        </div>
+        <div class="form-group">
+          <label for="messaggio">Messaggio</label>
+          <textarea id="messaggio" placeholder="Come posso aiutarvi?"></textarea>
+        </div>
+        <button type="submit" class="btn-send">Invia messaggio</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 White Glove Ticino &nbsp;·&nbsp; Tutti i diritti riservati</p>
+  <p>Servizio di Concierge Personale &nbsp;·&nbsp; Ticino &nbsp;·&nbsp; Svizzera</p>
+</footer>
+
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // Staggered services
+  const svcObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.service-item').forEach((item, i) => {
+          setTimeout(() => item.classList.add('visible'), i * 110);
+        });
+        svcObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.04 });
+
+  const grid = document.getElementById('services-grid');
+  if (grid) svcObs.observe(grid);
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-send');
+    btn.textContent = 'Messaggio inviato';
+    btn.style.background = 'var(--gold)';
+    btn.style.color = 'var(--navy)';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
